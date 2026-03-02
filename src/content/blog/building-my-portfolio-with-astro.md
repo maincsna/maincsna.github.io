@@ -2,7 +2,6 @@
 title: 'Building a Portfolio Site with Astro: From Blog Template to Full Portfolio'
 description: 'How I turned the default Astro blog starter into a personal portfolio with project showcases, dark mode, responsive navigation, and content collections — shipping near-zero JavaScript.'
 pubDate: 'Feb 15 2026'
-heroImage: '../../assets/blog-placeholder-4.jpg'
 ---
 
 I recently rebuilt my personal site from the ground up using [Astro](https://astro.build/). The goal was straightforward: a fast, clean portfolio that I could maintain by editing Markdown files, without wrestling with a CMS or shipping a JavaScript framework to the browser. Here's how it came together and what I changed from the default starter.

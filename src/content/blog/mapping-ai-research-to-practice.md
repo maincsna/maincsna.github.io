@@ -2,7 +2,6 @@
 title: 'Mapping the Gap Between AI Research and Practice'
 description: 'Building an automated pipeline that collects 20,000 records from arXiv and GitHub, clusters them semantically, and uses a RAG system to explore where research outpaces practice — and vice versa.'
 pubDate: 'Feb 28 2026'
-heroImage: '../../assets/blog-placeholder-1.jpg'
 ---
 
 One of the things that struck me during my coursework at UIUC was how disconnected the AI research world can feel from the open-source ecosystem. A paper drops on arXiv, gets hundreds of citations, and sometimes nobody publishes a usable implementation. Meanwhile, GitHub is full of mature, well-starred repositories covering techniques that the academic literature barely discusses anymore. I wanted to quantify that gap.
