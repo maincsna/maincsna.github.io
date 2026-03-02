@@ -1,0 +1,38 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	image?: ImageMetadata;
+	canonicalUrl?: string;
+}
+
+const { title, description, image, canonicalUrl } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} image={image} canonicalUrl={canonicalUrl} />
+		<!-- Prevent FOUC: apply dark class before first paint -->
+		<script is:inline>
+			(function () {
+				const theme = localStorage.getItem('theme');
+				if (theme !== 'light') {
+					document.documentElement.classList.add('dark');
+				}
+			})();
+		</script>
+	</head>
+	<body class="flex min-h-screen flex-col bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+		<Header />
+		<div class="flex-1">
+			<slot />
+		</div>
+		<Footer />
+	</body>
+</html>

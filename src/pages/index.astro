@@ -1,49 +1,96 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import { getCollection } from 'astro:content';
+import ProjectCard from '../components/ProjectCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const featuredProjects = (await getCollection('projects'))
+	.filter((p) => p.data.featured)
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<!-- Hero -->
+	<section class="px-4 py-24 sm:py-32">
+		<div class="animate-fade-in-up mx-auto max-w-3xl text-center">
+			<h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+				Hi, I'm <span class="text-[var(--accent)]">Jackie</span>.
+			</h1>
+			<p class="mx-auto mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-400">
+				Full-stack engineer building fast, polished web experiences with modern tools.
 			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
+			<div class="mt-10 flex items-center justify-center gap-4">
+				<a
+					href="/projects"
+					class="rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:brightness-110 hover:shadow-md"
+				>
+					View Projects
+				</a>
+				<a
+					href="/blog"
+					class="rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
+				>
+					Read Blog
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Featured Projects -->
+	{featuredProjects.length > 0 && (
+		<section class="border-t border-gray-200 px-4 py-20 dark:border-gray-800">
+			<div class="mx-auto max-w-5xl">
+				<h2 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl dark:text-white">
+					Featured Projects
+				</h2>
+				<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+					{featuredProjects.map((project) => (
+						<ProjectCard
+							title={project.data.title}
+							description={project.data.description}
+							tags={project.data.tags}
+							repoUrl={project.data.repoUrl}
+							liveUrl={project.data.liveUrl}
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+
+	<!-- About Teaser -->
+	<section class="border-t border-gray-200 px-4 py-20 dark:border-gray-800">
+		<div class="mx-auto max-w-3xl text-center">
+			<h2 class="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl dark:text-white">
+				About Me
+			</h2>
+			<p class="mt-4 text-gray-600 dark:text-gray-400">
+				I'm a software engineer who cares about clean code, great user experiences, and
+				shipping products that make a difference. Always learning, always building.
 			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+			<a
+				href="/about"
+				class="mt-6 inline-block text-sm font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-dark)]"
+			>
+				Learn more &rarr;
+			</a>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	@keyframes fade-in-up {
+		from {
+			opacity: 0;
+			transform: translateY(16px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.animate-fade-in-up {
+		animation: fade-in-up 0.6s ease-out both;
+	}
+</style>
